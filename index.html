@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirigiendo - Mantenimientos Sudeste</title>
+  <script>
+    // Reemplaza esta URL por la de tu implementación actual de Google Apps Script
+    const URL_APPS_SCRIPT = "https://google.com";
+
+    const destino = new URL(URL_APPS_SCRIPT);
+    const paramsActuales = new URLSearchParams(window.location.search);
+
+    // Transfiere el parámetro ?lugar=... (y cualquier otro)
+    paramsActuales.forEach((valor, clave) => {
+      destino.searchParams.set(clave, valor);
+    });
+
+    // Redirige sin guardar en el historial del navegador
+    window.location.replace(destino.toString());
+  </script>
+</head>
+<body>
+  <p style="font-family: sans-serif; text-align: center; margin-top: 40px;">
+    Abriendo sistema de asistencia...
+  </p>
+</body>
+</html>
